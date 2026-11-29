@@ -66,3 +66,12 @@ def test_search_is_repeatable(service):
 
 def test_search_with_no_saved_notes_returns_empty_list(service):
     assert service.search("milk") == []
+
+def test_search_with_wrong_types_in_file_raises_value_error(tmp_path):
+    path = tmp_path / "notes.json"
+    path.write_text(
+        '[{"id": 1, "title": null, "text": "x", "created_at": "d"}]',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Cannot read notes file"):
+        NoteService(path=path).search("x")
