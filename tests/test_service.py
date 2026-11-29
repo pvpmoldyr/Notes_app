@@ -46,3 +46,23 @@ def test_delete_unknown_id_returns_false(service):
     service.add("Keep", "me")
     assert service.delete(999) is False
     assert len(service.list_all()) == 1
+
+@pytest.mark.parametrize("bad_keyword", ["", "   "])
+def test_search_empty_keyword_is_rejected(service, bad_keyword):
+    service.add("Groceries", "Buy milk")
+    with pytest.raises(ValueError, match="Keyword must not be empty"):
+        service.search(bad_keyword)
+
+
+def test_search_ignores_spaces_around_keyword(service):
+    service.add("Groceries", "Buy milk")
+    assert [n.title for n in service.search("  milk  ")] == ["Groceries"]
+
+
+def test_search_is_repeatable(service):
+    service.add("Groceries", "Buy milk")
+    assert service.search("milk") == service.search("milk")
+
+
+def test_search_with_no_saved_notes_returns_empty_list(service):
+    assert service.search("milk") == []

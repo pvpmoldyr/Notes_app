@@ -37,3 +37,7 @@ def test_list_with_malformed_file_prints_error_and_exits_1(tmp_path, capsys):
     service = NoteService(path=path)
     assert main(["list"], service=service) == 1
     assert "Cannot read notes file" in capsys.readouterr().err
+
+def test_search_empty_keyword_prints_error_and_exits_1(service, capsys):
+    assert main(["search", "   "], service=service) == 1
+    assert "Error: Keyword must not be empty" in capsys.readouterr().err

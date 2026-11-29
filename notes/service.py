@@ -2,6 +2,14 @@ from .models import Note
 from .storage import DEFAULT_PATH, load_notes, save_notes
 
 
+def validate_keyword(keyword):
+    """Input validation: return the cleaned keyword or raise ValueError."""
+    keyword = keyword.strip().lower()
+    if not keyword:
+        raise ValueError("Keyword must not be empty")
+    return keyword
+
+
 class NoteService:
     def __init__(self, path=DEFAULT_PATH):
         self.path = path
@@ -21,7 +29,7 @@ class NoteService:
         return load_notes(self.path)
 
     def search(self, keyword):
-        keyword = keyword.lower()
+        keyword = validate_keyword(keyword)
         return [
             n
             for n in load_notes(self.path)
